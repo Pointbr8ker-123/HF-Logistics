@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+
+        <div class="w-full h-full bg-blue-50 px-10 mt-10 mb-10">
+            <div class="bg-orange-50 rounded-xl w-1/2 p-20 top-10 ">
+                <div>
+                    <h1 class="text-3xl">Sign Up as User</h1>
+                </div>
+                <form method="POST" action="" class="space-y-4">
+
+                    {% csrf_token %}
+
+                        <div>
+                            <label>Username</label>
+                            <input type="text" name="username" class="w-full rounded-lg outline-gray-100 py-2" placeholder="Enter Username">
+                        </div>
+                        <div>
+                            <label>Email</label>
+                            <input type="email" name="email" class="w-full rounded-lg outline-gray-100 py-2" placeholder="Enter Email">
+                        </div>
+                        <div>
+                            <label>Password</label>
+                            <input type="password" name="password1" class="w-full rounded-lg outline-gray-100 py-2" placeholder="Enter Password">
+                        </div>
+                        <div>
+                            <label>Confirm Password</label>
+                            <input type="password" name="password2" class="w-full rounded-lg outline-gray-100 py-2" placeholder="Re-Enter Password">
+                        </div>
+
+                        <p class="text-gray-300 font-sm">Already have an account? <span class="text-orange-500"><a href="{% url 'login' %}">Log In</a></span></p>
+
+                        <button class="py-3 rounded-xl bg-orange-500 text-white w-full">Sign Up</button>
+
+                        <div class="flex items-center my-8">
+                            <div class="flex-grow border-t border-gray-300"></div>
+                                <span class="flex-shrink mx-4 text-black">or</span>
+                            <div class="flex-grow border-t border-gray-300"></div>
+                        </div>
+
+                        <button class="py-4 w-full bg-orange-50 text-black rounded-xl border-2 border-black">Sign Up with Google</button>
+                </form>
+            </div>
+        </div>
+    
+
+{% endblock %}

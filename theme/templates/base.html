@@ -1,0 +1,87 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+    	<title>{% block title %}{% endblock %} | Hassle Free</title>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+		{% comment %} Bootstrap CSS {% endcomment %}
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+		{% tailwind_css %}
+		
+	</head>
+
+	<body>
+		<nav class="h-20 w-full fixed z-50 bg-white flex justify-center items-center top-0">
+			<div class="w-full flex justify-between items-center  px-5">
+				<div class="">
+					<h1 class="text-blue-700 uppercase text-2xl font-extrabold italic">
+						HF
+					</h1>
+				</div>
+				{% if request.user.is_authenticated %}
+				<div>
+					<h3 class="text-gray-400"><b>{{ user.username }}</b></h3>
+				</div>
+				{% endif %}
+				<div class="w-3/4 flex justify-between items-center">
+					<div class="flex justify-around w-3/4">
+						<a href="{% url 'dashboard' %}" class="text-sm text-black font-semibold">Home</a>
+						<a href="" class="text-sm text-black font-semibold">About Us</a>
+
+						{% if request.user.is_superuser %}
+							<a href="{% url 'delivery-history' %}" class="text-sm text-black font-semibold">Delivery History</a>
+						{% elif request.user.is_rider %}
+							<a href="{% url 'delivery-history' %}" class="text-sm text-black font-semibold">Delivery History</a>
+						{%else%}
+							<a href="" class="text-sm text-black font-semibold">Contact Us</a>
+						{% endif %}
+
+						<a href="{% url 'register-rider' %}" class="text-sm text-black font-semibold">Register Rider</a>
+						
+						{% if request.user.is_superuser %}
+							<a href="{% url 'delivery-queue' %}" class="text-sm text-black font-semibold">Delivery Queue</a>
+						{% elif request.user.is_rider %}
+							<a href="{% url 'rider-queue' %}" class="text-sm text-black font-semibold">Rider Queue</a>
+						{%else%}
+							<a href="" class="text-sm text-black font-semibold">Services</a>
+						{% endif %}
+
+						{% if request.user.is_authenticated %}
+							<a href="{% url 'active-delivery' %}" class="text-sm text-black font-semibold">Delivery</a>
+						{% else %}
+							<a href="" class="text-sm text-black font-semibold">How it works</a>
+						{% endif %}
+					</div>
+					<div class="flex items-center">
+						<a href="{% url 'register-sender' %}" class="px-3 py-1 relative border-2 border-orange-500 text-orange-500 rounded-lg">Sign Up</a>
+						{% if request.user.is_authenticated %}
+							<li><a href="{% url 'logout' %}" class="px-4 py-2 left-5 border-2.5 border-orange-500 bg-orange-500 text-white rounded-lg">Logout</a></li>
+						{% else %}
+							<li><a href="{% url 'login' %}" class="px-4 py-2 left-5 border-2.5 border-orange-500 bg-orange-500 text-white rounded-lg">Login</a></li>
+						{% endif %}
+					</div>
+				</div>
+			</div>
+		</nav>
+		<main class="mt-20">
+			<div class="w-full h-full">
+				
+				{% if messages %}
+				{% for message in messages %}
+				<div class="alert alert-{{message.tags}}" role="alert">
+					<b class="text-center">{{message}}</b>
+				</div>
+				{% endfor %}
+				{% endif %}
+	
+				{% block content %}
+				{% endblock %}
+	
+			</div>
+		</main>
+	</body>
+</html>

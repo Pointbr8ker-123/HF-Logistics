@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Payments{% endblock %}
+
+{% block content %}
+<script src="https://js.paystack.co/v1/inline.js"></script>
+
+<div>
+    <h1>Heads Up! You're about paying <b>NGN{{amount}}</b> to deliver <b>{{var.package_name}}</b> to <b>{{var.pickup_address}}.</b></h1>
+</div>
+
+<button onclick="paywithPaystack()" class="btn btn-primary btn-lg mt-6">Make Payment</button>
+
+<script>
+    function paywithPaystack() {
+        let currency = 'NGN';
+        let plan = "";
+        let ref = "{{payment.ref}}";
+        let amount = "{{payment.amount}}";
+        let obj = {
+            key: "{{paystack_pub_key}}",
+            email: "{{payment.email}}",
+            amount: "{{amount_value}}",
+            ref:ref,
+            callback: function (response) {
+                window.location.href = "{% url 'verify-payment' payment.ref %}"
+            },
+        };
+        if (Boolean(currency)) {
+            obj.currency = currency.toUpperCase();
+        }
+        if (Boolean(plan)) {
+            obj.plan = plan;
+        }
+        var handler = PaystackPop.setup(obj);
+        handler.openIframe();
+    }
+</script>
+{% endblock %}

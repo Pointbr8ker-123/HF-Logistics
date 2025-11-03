@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Start Delivery{% endblock %}
+
+{% block content %}
+    <div class="w-full h-screen bg-blue-50 py-6 px-10 flex justify-center">
+        <div class="w-3/4 card p-10 bg-orange-100 rounded-xl">
+            <div class="card-body">
+                <h1 class="text-center text-3xl mb-10 font-semibold">Start Delivery</h1>
+                <form class="row g-3 w-full h-3/4" method='POST'>
+    
+                    {% csrf_token %}
+    
+                    <div class="col-md-6">
+                        <label for="inputPassword4" class="form-label"><b>Sender</b></label>
+                        <input type="input" name="sender" value="{{request.user.username}}" class="form-control rounded-lg bg-orange-100" readonly>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="inputEmail4" class="form-label"><b>Package Name</b></label>
+                        <input type="text" name="package_name" class="form-control rounded-lg bg-orange-100" placeholder="Name of Commodity">
+                    </div>
+                    <div class="col-12">
+                        <label for="inputAddress" class="form-label font-bold">Pickup Address</label>
+                        <input type="text" name="pickup_address" class="form-control rounded-lg bg-orange-100" placeholder="Enter Pickup Location">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="inputEmail4" class="form-label"><b>Recipient's Name</b></label>
+                        <input type="text" name="recipient_name" class="form-control rounded-lg bg-orange-100" placeholder="Name of Recipient">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="inputAddress2" class="form-label font-bold">Recipient's Phone</label>
+                        <input type="text" name="recipient_phone" class="form-control rounded-lg bg-orange-100" placeholder="Enter Phone Number">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="inputCity" class="form-label font-bold">City</label>
+                        <input type="text" name="city" class="form-control rounded-lg bg-orange-100" placeholder="Enter City">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="inputState" class="form-label font-bold">State</label>
+                        <select id="inputState" name="state" class="form-select rounded-lg bg-orange-100">
+                            <option selected>Choose...</option>
+                            <option value="AB">Abia</option>
+                            <option value="AD">Adamawa</option>
+                            <option value="AK">Akwa Ibom</option>
+                            <option value="AN">Anambra</option>
+                            <option value="BA">Bauchi</option>
+                            <option value="BY">Bayelsa</option>
+                            <option value="BE">Benue</option>
+                            <option value="BO">Borno</option>
+                            <option value="CR">Cross River</option>
+                            <option value="DE">Delta</option>
+                            <option value="EB">Ebonyi</option>
+                            <option value="ED">Edo</option>
+                            <option value="EK">Ekiti</option>
+                            <option value="EN">Enugu</option>
+                            <option value="FCT">Federal Capital Territory</option>
+                            <option value="GO">Gombe</option>
+                            <option value="IM">Imo</option>
+                            <option value="JI">Jigawa</option>
+                            <option value="KD">Kaduna</option>
+                            <option value="KN">Kano</option>
+                            <option value="KT">Katsina</option>
+                            <option value="KE">Kebbi</option>
+                            <option value="KO">Kogi</option>
+                            <option value="KW">Kwara</option>
+                            <option value="LA">Lagos</option>
+                            <option value="NA">Nasarawa</option>
+                            <option value="NI">Niger</option>
+                            <option value="OG">Ogun</option>
+                            <option value="ON">Ondo</option>
+                            <option value="OS">Osun</option>
+                            <option value="OY">Oyo</option>
+                            <option value="PL">Plateau</option>
+                            <option value="RI">Rivers</option>
+                            <option value="SO">Sokoto</option>
+                            <option value="TA">Taraba</option>
+                            <option value="YO">Yobe</option>
+                            <option value="ZA">Zamfara</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="inputZip" class="form-label font-bold">Zipcode</label>
+                        <input type="text" name="zipcode" class="form-control rounded-lg bg-orange-100" id="inputZip">
+                    </div>
+                    
+                    <div class="col-12 mt-10">
+                        <button type="submit" class="px-10 py-2 rounded-lg btn btn-primary bg-orange-500 text-white border-none hover:bg-orange-300 font-semibold">SUBMIT</button>
+                    </div>
+    
+                </form>
+    
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
